@@ -1,0 +1,47 @@
+plugins {
+    id 'application'
+}
+
+group = 'ua.kpi.modsim'
+version = '1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'ua.kpi.modsim.b21.app.Main'
+}
+
+tasks.register('verification', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ua.kpi.modsim.b21.app.Verification'
+}
+
+tasks.register('protocol', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ua.kpi.modsim.b21.app.EventProtocol'
+}
+
+tasks.register('transient', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ua.kpi.modsim.b21.app.TransientStudy'
+}
+
+tasks.register('replications', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ua.kpi.modsim.b21.app.ReplicationStudy'
+}
+
+tasks.register('optimization', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ua.kpi.modsim.b21.app.OptimizationExperiment'
+    args = (project.findProperty('gridArgs') ?: '3 7 3 8 0.25 20').toString().split(' ').toList()
+}
+
+tasks.register('confirmation', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ua.kpi.modsim.b21.app.ConfirmationRun'
+}
