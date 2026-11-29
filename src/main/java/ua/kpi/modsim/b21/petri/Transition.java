@@ -12,7 +12,7 @@ public class Transition {
     private final List<Arc> inputs = new ArrayList<>();
     private final List<Arc> outputs = new ArrayList<>();
     private double outTime = Double.POSITIVE_INFINITY;
-    private long exits;
+    private double busyTimeSum;
 
     public Transition(String name, DoubleSupplier delay, int priority, double probability) {
         this.name = name;
@@ -71,16 +71,21 @@ public class Transition {
             arc.place().add(arc.multiplicity());
         }
         outTime = Double.POSITIVE_INFINITY;
-        exits++;
     }
 
-    void resetStatistics() {
-        exits = 0;
+    void accumulate(double duration) {
+        if (isBusy()) {
+            busyTimeSum += duration;
+        }
     }
 
     void reset() {
         outTime = Double.POSITIVE_INFINITY;
-        exits = 0;
+        busyTimeSum = 0;
+    }
+
+    public double getBusyTimeSum() {
+        return busyTimeSum;
     }
 
     public String getName() {
@@ -97,9 +102,5 @@ public class Transition {
 
     public double getOutTime() {
         return outTime;
-    }
-
-    public long getExits() {
-        return exits;
     }
 }

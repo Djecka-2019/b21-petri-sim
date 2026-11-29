@@ -45,9 +45,7 @@ public class PetriSimulator {
             currentTime = nextTime;
             if (!observing && currentTime > warmUpTime) {
                 observing = true;
-                for (Transition transition : transitions) {
-                    transition.resetStatistics();
-                }
+                places.forEach(Place::startObservation);
             }
             outputPhase();
             inputPhase();
@@ -78,6 +76,9 @@ public class PetriSimulator {
         double duration = to - start;
         for (Place place : places) {
             place.accumulate(duration);
+        }
+        for (Transition transition : transitions) {
+            transition.accumulate(duration);
         }
         observedTime += duration;
     }

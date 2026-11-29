@@ -18,16 +18,16 @@ public class TransientStudy {
         Locale.setDefault(Locale.US);
         System.out.println("warmup;t1;t2;run;time;E;Prej1;Prej2");
         for (double warmUp : WARM_UPS) {
-            for (double[] lt : LINE_TIMES) {
-                ModelParams params = ModelParams.defaults().withLineTimes(lt[0], lt[1]);
-                for (int run = 1; run <= RUNS; run++) {
-                    for (double time : TIMES) {
-                        SimulationResult r = new SwitchNodeModel(params, run).run(warmUp + time, warmUp);
-                        System.out.printf("%.0f;%.1f;%.1f;%d;%.0f;%.5f;%.5f;%.5f%n",
-                                warmUp, lt[0], lt[1], run, time, r.efficiency(), r.rejectProb1(), r.rejectProb2());
-                    }
+        for (double[] lt : LINE_TIMES) {
+            ModelParams params = ModelParams.defaults().withLineTimes(lt[0], lt[1]);
+            for (int run = 1; run <= RUNS; run++) {
+                for (double time : TIMES) {
+                    SimulationResult r = new SwitchNodeModel(params, run).run(warmUp + time, warmUp);
+                    System.out.printf("%.0f;%.1f;%.1f;%d;%.0f;%.5f;%.5f;%.5f%n",
+                            warmUp, lt[0], lt[1], run, time, r.efficiency(), r.rejectProb1(), r.rejectProb2());
                 }
             }
+        }
         }
     }
 }

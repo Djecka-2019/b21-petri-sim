@@ -38,6 +38,10 @@ public record ModelParams(
                 baseLineTime1, baseLineTime2);
     }
 
+    public int inputBufferCapacity() {
+        return 2 * limitPerDirection;
+    }
+
     public double speedUp1() {
         return baseLineTime1 - lineTime1;
     }

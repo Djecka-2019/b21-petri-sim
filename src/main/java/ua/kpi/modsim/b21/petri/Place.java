@@ -4,7 +4,8 @@ public class Place {
     private final String name;
     private final int initialMarks;
     private int marks;
-    private double markTimeIntegral;
+    private double markTimeSum;
+    private int marksAtStart;
 
     public Place(String name, int initialMarks) {
         this.name = name;
@@ -32,19 +33,24 @@ public class Place {
     }
 
     void accumulate(double duration) {
-        markTimeIntegral += marks * duration;
+        markTimeSum += marks * duration;
     }
 
-    void resetStatistics() {
-        markTimeIntegral = 0;
+    void startObservation() {
+        marksAtStart = marks;
     }
 
     void reset() {
         marks = initialMarks;
-        markTimeIntegral = 0;
+        marksAtStart = initialMarks;
+        markTimeSum = 0;
     }
 
-    public double getMarkTimeIntegral() {
-        return markTimeIntegral;
+    public int getIncrement() {
+        return marks - marksAtStart;
+    }
+
+    public double getMarkTimeSum() {
+        return markTimeSum;
     }
 }
